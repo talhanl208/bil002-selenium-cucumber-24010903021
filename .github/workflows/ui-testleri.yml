@@ -30,9 +30,16 @@ jobs:
         if: failure()
         run: |
           echo "::warning::site: $(curl -s -o /dev/null -w '%{http_code}' https://the-internet.herokuapp.com/login), $(google-chrome --version 2>&1)"
-          grep -ho 'testcase name="[^"]*"\|message="[^"]*"' target/surefire-reports/*.xml 2>/dev/null | head -n 40 |
-            while IFS= read -r satir; do echo "::error::${satir:0:400}"; done
-          ls target/surefire-reports || echo "::error::surefire raporu yok (derleme hatasi olabilir)"
+          python3 - <<'EOF'
+          import glob, xml.etree.ElementTree as ET
+          for yol in glob.glob("target/surefire-reports/TEST-*.xml"):
+              for tc in ET.parse(yol).getroot().iter("testcase"):
+                  for etiket in ("failure", "error"):
+                      h = tc.find(etiket)
+                      if h is not None:
+                          metin = ((h.get("message") or "") + " | " + (h.text or "")).replace("\n", " ")
+                          print(f"::error title={tc.get('name')[:80]}::{metin[:600]}")
+          EOF
 
       - name: Cucumber raporunu ve ekran görüntülerini yükle
         if: always()
