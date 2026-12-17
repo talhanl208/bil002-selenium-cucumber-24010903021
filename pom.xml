@@ -20,6 +20,7 @@
         <!-- mvn test -Dheadless=false ile tarayıcıyı görerek çalıştırın -->
         <headless>true</headless>
         <tarayici>chrome</tarayici>
+        <bekleme>15</bekleme>
     </properties>
 
     <dependencyManagement>
@@ -90,6 +91,7 @@
                     <systemPropertyVariables>
                         <headless>${headless}</headless>
                         <tarayici>${tarayici}</tarayici>
+                        <bekleme>${bekleme}</bekleme>
                     </systemPropertyVariables>
                 </configuration>
             </plugin>

@@ -24,7 +24,7 @@ jobs:
 
       # ubuntu-latest imajında Google Chrome kuruludur; chromedriver'ı Selenium Manager indirir.
       - name: Senaryoları headless Chrome ile çalıştır
-        run: mvn -B test -Dheadless=true
+        run: mvn -B test -Dheadless=true -Dbekleme=20
 
       - name: Başarısız senaryoları özetle
         if: failure()

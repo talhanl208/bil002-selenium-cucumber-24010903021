@@ -16,7 +16,9 @@ import tr.edu.sakarya.bil002.ui.support.SurucuYoneticisi;
  */
 public abstract class TemelSayfa {
 
-    protected static final Duration VARSAYILAN_BEKLEME = Duration.ofSeconds(10);
+    /** Açık bekleme üst sınırı (sn); yavaş ağ/CI için {@code -Dbekleme=20} ile artırılabilir. */
+    protected static final Duration VARSAYILAN_BEKLEME =
+            Duration.ofSeconds(Long.parseLong(System.getProperty("bekleme", "15")));
     private static final By FLASH_MESAJI = By.id("flash");
 
     protected final WebDriver driver;

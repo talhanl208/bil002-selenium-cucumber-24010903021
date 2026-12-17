@@ -2,6 +2,7 @@ package tr.edu.sakarya.bil002.ui.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 /** Page Object: /secure (başarılı girişten sonra açılan güvenli alan). */
@@ -26,7 +27,9 @@ public class GuvenliAlanSayfasi extends TemelSayfa {
     }
 
     public void cikisYap() {
-        tikla(CIKIS_BAGLANTISI);
+        WebElement baglanti = tiklanabilirOlsun(CIKIS_BAGLANTISI);
+        baglanti.click();
+        bekle.until(ExpectedConditions.stalenessOf(baglanti));
         bekle.until(ExpectedConditions.urlContains("/login"));
     }
 }

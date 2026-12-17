@@ -1,7 +1,5 @@
 package tr.edu.sakarya.bil002.ui.pages;
 
-import java.time.Duration;
-
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -10,7 +8,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 /**
  * Page Object: /dynamic_loading/{1|2}.
  * Örnek 1: öğe sayfada vardır ama gizlidir. Örnek 2: öğe Start'tan sonra DOM'a eklenir.
- * Her iki durumda da yükleme çubuğu ~5 sn sürer; sonuç metni açık beklemeyle (en fazla 15 sn) beklenir.
+ * Her iki durumda da yükleme çubuğu ~5 sn sürer; sonuç metni açık beklemeyle (varsayılan beklemenin 10 sn fazlası) beklenir.
  */
 public class DinamikYuklemeSayfasi extends TemelSayfa {
 
@@ -34,7 +32,7 @@ public class DinamikYuklemeSayfasi extends TemelSayfa {
 
     /** Yükleme göstergesinin kaybolmasını ve sonuç metninin görünmesini bekler. */
     public String sonucMetni() {
-        WebDriverWait uzunBekleme = new WebDriverWait(driver, Duration.ofSeconds(15));
+        WebDriverWait uzunBekleme = new WebDriverWait(driver, VARSAYILAN_BEKLEME.plusSeconds(10));
         uzunBekleme.until(ExpectedConditions.invisibilityOfElementLocated(YUKLENIYOR));
         return uzunBekleme.until(ExpectedConditions.visibilityOfElementLocated(SONUC)).getText().trim();
     }

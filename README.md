@@ -36,6 +36,7 @@ indirir, elle kurulum gerekmez.
 mvn test                      # headless Chrome (varsayılan)
 mvn test -Dheadless=false     # tarayıcıyı görerek
 mvn test -Dtarayici=firefox   # Firefox ile
+mvn test -Dbekleme=20         # yavaş ağda açık bekleme üst sınırını 20 sn yap (varsayılan 15)
 ```
 
 Raporlar:
@@ -66,9 +67,9 @@ src/test/
 ## Bekleme stratejisi
 
 - `Thread.sleep` ve örtük bekleme (implicit wait) **kullanılmaz** (`implicitlyWait(Duration.ZERO)`).
-- Her etkileşim `TemelSayfa` içindeki `WebDriverWait` (10 sn) + `ExpectedConditions` ile yapılır:
+- Her etkileşim `TemelSayfa` içindeki `WebDriverWait` (varsayılan 15 sn, `-Dbekleme` ile ayarlanır) + `ExpectedConditions` ile yapılır:
   `visibilityOfElementLocated`, `elementToBeClickable`, `urlContains`.
-- Dinamik yüklemede ~5 sn süren yükleme çubuğu için 15 sn'lik ayrı bir bekleme ile önce
+- Dinamik yüklemede ~5 sn süren yükleme çubuğu için 10 sn daha uzun ayrı bir bekleme ile önce
   `invisibilityOfElementLocated(#loading)`, sonra sonuç metninin görünürlüğü beklenir.
 - AJAX kontrollerde checkbox'ın DOM'dan kalkması `invisibilityOfElementLocated`, metin kutusunun
   etkinleşmesi `elementToBeClickable` ile beklenir.

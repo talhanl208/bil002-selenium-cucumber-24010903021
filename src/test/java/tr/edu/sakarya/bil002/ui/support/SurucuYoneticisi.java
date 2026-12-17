@@ -60,7 +60,7 @@ public class SurucuYoneticisi {
         }
         // Örtük bekleme kullanılmaz; tüm beklemeler sayfa sınıflarında WebDriverWait ile açıktır.
         yeni.manage().timeouts().implicitlyWait(Duration.ZERO);
-        yeni.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(30));
+        yeni.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(60));
         return yeni;
     }
 }
