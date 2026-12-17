@@ -26,6 +26,14 @@ jobs:
       - name: Senaryoları headless Chrome ile çalıştır
         run: mvn -B test -Dheadless=true
 
+      - name: Başarısız senaryoları özetle
+        if: failure()
+        run: |
+          echo "::warning::site: $(curl -s -o /dev/null -w '%{http_code}' https://the-internet.herokuapp.com/login), $(google-chrome --version 2>&1)"
+          grep -ho 'testcase name="[^"]*"\|message="[^"]*"' target/surefire-reports/*.xml 2>/dev/null | head -n 40 |
+            while IFS= read -r satir; do echo "::error::${satir:0:400}"; done
+          ls target/surefire-reports || echo "::error::surefire raporu yok (derleme hatasi olabilir)"
+
       - name: Cucumber raporunu ve ekran görüntülerini yükle
         if: always()
         uses: actions/upload-artifact@v7
